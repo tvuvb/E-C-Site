@@ -222,19 +222,23 @@ em { font-style: italic; }
   display: inline-block;
   padding: .875rem 1.5rem;
   text-align: center;
-  transition: transform .15s, background-color .15s, color .15s;
+  transition: transform 160ms var(--ease-out), background-color .15s, color .15s;
 }
 .btn-lg { padding: 1rem 2rem; flex-shrink: 0; }
 .btn-block { display: block; width: 100%; padding-block: 1rem; }
 
 .btn-primary { background: var(--rust); color: var(--bone); }
-.btn-primary:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { transform: translateY(-2px); }
+}
 
 .btn-ink { background: var(--ink); color: var(--paper); }
 .btn-ink:hover { background: var(--rust); }
 
 .btn-outline { border: 1px solid var(--ink); }
 .btn-outline:hover { background: var(--ink); color: var(--paper); }
+/* Press feedback: comes after the hover rules so it wins while pressed. */
+.btn:active { transform: scale(.97); }
 
 /* Diamond bullet list */
 .ticks { display: grid; gap: .625rem; }
@@ -621,7 +625,9 @@ em { font-style: italic; }
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   text-align: left;
+  transition: transform 160ms var(--ease-out);
 }
+.sign:active { transform: scale(.99); }
 .sign-list li:first-child .sign { border-top: 1px solid var(--line); }
 .sign::before {
   content: "";
@@ -770,11 +776,14 @@ em { font-style: italic; }
   text-align: center;
   border: 1px solid var(--line);
   color: var(--moss);
-  transition: all .3s;
+  transition: border-color .3s, background-color .3s, color .3s, transform 160ms var(--ease-out);
 }
 .result-btn:hover { border-color: var(--rust); color: var(--ink); }
 .result.has-answer .result-btn { border-color: var(--rust); background: var(--rust); color: var(--bone); }
-.result.has-answer .result-btn:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .result.has-answer .result-btn:hover { transform: translateY(-2px); }
+}
+.result-btn:active { transform: scale(.97); }
 
 
 /* 8. Services ------------------------------------------------------------- */
@@ -1098,7 +1107,9 @@ html:not(.js) .step::before {
   background: var(--bone);
   transition: transform .3s;
 }
-.plan:hover { transform: translateY(-4px); }
+@media (hover: hover) and (pointer: fine) {
+  .plan:hover { transform: translateY(-4px); }
+}
 @media (min-width: 768px) { .plan { padding: 2.25rem; } }
 .plan--featured { border-color: var(--rust); background: var(--paper); }
 
@@ -1154,11 +1165,12 @@ html:not(.js) .step::before {
   text-align: center;
   font-size: .875rem;
   border: 1px solid var(--ink);
-  transition: background-color .15s, color .15s;
+  transition: background-color .15s, color .15s, transform 160ms var(--ease-out);
 }
 .plan-btn:hover { background: var(--ink); color: var(--bone); }
 .plan--featured .plan-btn { border-color: var(--rust); background: var(--rust); color: var(--bone); }
 .plan--featured .plan-btn:hover { border-color: var(--ink); background: var(--ink); }
+.plan-btn:active { transform: scale(.97); }
 
 .promises {
   display: grid;
@@ -1290,14 +1302,20 @@ select.field option { background: var(--paper); color: var(--ink); }
   font-size: .875rem;
   border: 1px solid var(--line);
   cursor: pointer;
-  transition: all .15s;
+  transition: border-color .15s, background-color .15s, color .15s, transform 160ms var(--ease-out);
 }
 .pill span:hover { border-color: var(--ink); }
+.pill:active span { transform: scale(.97); }
 .pill input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .pill input:focus-visible + span { outline: 2px solid var(--rust); outline-offset: 2px; }
 .pill input[type="radio"] + span { font-family: var(--font-mono); }
 
-.form-error { font-size: .875rem; color: var(--rust); }
+.form-error {
+  font-size: .875rem;
+  color: var(--rust);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+@starting-style { .form-error { opacity: 0; transform: translateY(-4px); } }
 .form-legal { font-size: .75rem; line-height: 1.625; color: var(--moss); }
 
 .form-done-title {
@@ -1310,6 +1328,9 @@ select.field option { background: var(--paper); color: var(--ink); }
 .form-done strong { color: var(--ink); }
 .form-done-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; font-size: .875rem; }
 .form-done-actions .btn { padding: .75rem 1.25rem; }
+/* Rises in when js/main.js un-hides it after a send. */
+.form-done { transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out); }
+@starting-style { .form-done { opacity: 0; transform: translateY(8px) scale(.98); } }
 
 /* FAQ */
 .faq-layout { display: grid; gap: 2.5rem; }
@@ -1319,6 +1340,14 @@ select.field option { background: var(--paper); color: var(--ink); }
 .faq-intro { margin-top: 1rem; }
 
 .faq details { border-bottom: 1px solid var(--line); }
+/* Answers slide open and shut. Browsers without ::details-content just snap. */
+.faq { interpolate-size: allow-keywords; }
+.faq details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size 250ms var(--ease-out), content-visibility 250ms allow-discrete;
+}
+.faq details[open]::details-content { block-size: auto; }
 .faq details:first-child { border-top: 1px solid var(--line); }
 .faq summary {
   display: flex;
@@ -1345,7 +1374,7 @@ select.field option { background: var(--paper); color: var(--ink); }
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--rust);
-  transition: all .3s;
+  transition: transform 250ms var(--ease-out), background-color 250ms, border-color 250ms, color 250ms;
 }
 .faq summary:hover::after { border-color: var(--rust); }
 .faq details[open] summary::after {

@@ -61,6 +61,9 @@ function initSignsChecker() {
   const title = result.querySelector('.result-title');
   const sub = result.querySelector('.result-sub');
   const button = result.querySelector('.result-btn');
+  const resultText = result.querySelector('.result-text');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastTitle = null;
 
   function update() {
     const ticked = [...signs].filter((s) => s.getAttribute('aria-pressed') === 'true');
@@ -92,6 +95,15 @@ function initSignsChecker() {
       title.textContent = 'A full diagnostic';
       sub.textContent = 'Your challenges span more than one area — we’d start with a diagnostic, then plan and build.';
     }
+
+    // Fade the answer up when the headline changes (not on every tick, not on load).
+    if (lastTitle !== null && title.textContent !== lastTitle && !calm.matches) {
+      resultText.animate(
+        [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 200, easing: 'cubic-bezier(.2, .7, .2, 1)' }
+      );
+    }
+    lastTitle = title.textContent;
 
     // Pre-tick the matching services on the contact form.
     const topics = any ? (top.length === 1 ? top : services) : [];
