@@ -4,8 +4,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E&amp;C Solutions | Business Consulting in Katy &amp; Houston, TX</title>
-  <meta name="description" content="E&amp;C Solutions is a family-run consultancy in Katy, Texas, offering business consulting, strategy and process automation for small and growing businesses across the greater Houston area.">
+  <title>E&amp;C Solutions | Consulting, Strategy &amp; Automation in Houston</title>
+  <meta name="description" content="Family-run consultancy in Katy, Texas. We help Houston-area teams of 5 to 50 understand their operations, decide what to fix first, and automate repetitive work.">
+  <link rel="canonical" href="https://tvuvb.github.io/E-C-Site/">
+  <link rel="alternate" hreflang="en" href="https://tvuvb.github.io/E-C-Site/">
+  <link rel="alternate" hreflang="es" href="https://tvuvb.github.io/E-C-Site/es/">
+  <link rel="alternate" hreflang="x-default" href="https://tvuvb.github.io/E-C-Site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="E&amp;C Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_US">
+  <meta property="og:title" content="E&amp;C Solutions | Consulting, Strategy &amp; Automation in Houston">
+  <meta property="og:description" content="Family-run consultancy in Katy, Texas. We help Houston-area teams of 5 to 50 understand their operations, decide what to fix first, and automate repetitive work.">
+  <meta property="og:url" content="https://tvuvb.github.io/E-C-Site/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="E&amp;C Solutions | Consulting, Strategy &amp; Automation in Houston">
+  <meta name="twitter:description" content="Family-run consultancy in Katy, Texas. We help Houston-area teams of 5 to 50 understand their operations, decide what to fix first, and automate repetitive work.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,8 +55,13 @@
       <a class="nav-link" href="services.html">Services</a>
       <a class="nav-link" href="about.html">About</a>
       <a class="nav-link" href="pricing.html">Pricing</a>
-      <a class="btn btn-ink header-cta" href="contact.html">Book a call →</a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <div class="lang-switch lang-switch--bar">
+        <a class="lang-link" href="index.html" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a class="lang-link" href="es/index.html" hreflang="es" lang="es" aria-label="Español">ES</a>
+      </div>
+      <a class="btn btn-ink header-cta" href="contact.html"><span class="cta-full">Book a call →</span><span class="cta-short">Book a call →</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-label-open="Open menu" data-label-close="Close menu">
         <span></span>
         <span></span>
       </button>
@@ -52,6 +73,14 @@
     <a class="menu-link" href="about.html"><span>About</span><span class="arrow">→</span></a>
     <a class="menu-link" href="pricing.html"><span>Pricing</span><span class="arrow">→</span></a>
     <a class="menu-link" href="contact.html"><span>Contact</span><span class="arrow">→</span></a>
+    <div class="menu-lang">
+      <span class="label">Language</span>
+      <span class="lang-switch">
+        <a class="lang-link" href="index.html" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a class="lang-link" href="es/index.html" hreflang="es" lang="es" aria-label="Español">ES</a>
+      </span>
+    </div>
   </nav>
 </header>
 <main>
@@ -115,7 +144,7 @@
 </section>
 
 <section class="section">
-  <div class="container pad-lg" data-signs>
+  <div class="container pad-lg" data-signs data-empty-title="Tick anything that sounds like your business." data-empty-sub="We’ll show you where we’d start." data-multi-title="A full diagnostic" data-multi-sub="Your challenges span more than one area — we’d start with a diagnostic, then plan and build." data-btn-ready="Talk to us about this →" data-btn-idle="Or just get in touch →">
     <header class="split-head reveal">
       <div>
         <p class="eyebrow">Sound familiar?</p>
@@ -136,9 +165,9 @@
         <div class="result frame reveal delay-3">
           <p class="label">Your starting point</p>
           <div class="result-chart">
-            <div class="result-col" data-service="Consulting"><span class="result-count">0</span><span class="result-bar"></span></div>
-            <div class="result-col" data-service="Strategy"><span class="result-count">0</span><span class="result-bar"></span></div>
-            <div class="result-col" data-service="Process Automation"><span class="result-count">0</span><span class="result-bar"></span></div>
+            <div class="result-col" data-service="Consulting" data-label="Consulting" data-advice="We’d start by mapping how work really flows to find the leaks."><span class="result-count">0</span><span class="result-bar"></span></div>
+            <div class="result-col" data-service="Strategy" data-label="Strategy" data-advice="We’d start by agreeing priorities and a roadmap your team can follow."><span class="result-count">0</span><span class="result-bar"></span></div>
+            <div class="result-col" data-service="Process Automation" data-label="Process Automation" data-advice="We’d start by automating the manual steps eating your team’s time."><span class="result-count">0</span><span class="result-bar"></span></div>
           </div>
           <div class="result-labels">
             <span data-service="Consulting">Consulting</span>
