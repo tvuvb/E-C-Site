@@ -1,24 +1,37 @@
 <header class="site-header theme-dark">
   <div class="header-bar">
-    <a href="index.html" aria-label="E&amp;C Solutions home">
+    <a href="index.html" aria-label="{{aria_home}}">
       {{> logo size="logo--large"}}
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <a class="nav-link" href="services.html">Services</a>
-      <a class="nav-link" href="about.html">About</a>
-      <a class="nav-link" href="pricing.html">Pricing</a>
-      <a class="btn btn-ink header-cta" href="contact.html">Book a call →</a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <nav class="site-nav" aria-label="{{aria_main}}">
+      <a class="nav-link" href="services.html">{{nav_services}}</a>
+      <a class="nav-link" href="about.html">{{nav_about}}</a>
+      <a class="nav-link" href="pricing.html">{{nav_pricing}}</a>
+      <div class="lang-switch lang-switch--bar">
+        <a class="lang-link" href="{{switch_en}}" hreflang="en" lang="en" aria-label="English"{{en_current}}>EN</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a class="lang-link" href="{{switch_es}}" hreflang="es" lang="es" aria-label="Español"{{es_current}}>ES</a>
+      </div>
+      <a class="btn btn-ink header-cta" href="contact.html"><span class="cta-full">{{nav_cta}}</span><span class="cta-short">{{nav_cta_short}}</span></a>
+      <button class="menu-toggle" type="button" aria-label="{{menu_open}}" aria-expanded="false" aria-controls="mobile-menu" data-label-open="{{menu_open}}" data-label-close="{{menu_close}}">
         <span></span>
         <span></span>
       </button>
     </nav>
   </div>
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-    <a class="menu-link" href="index.html"><span>Home</span><span class="arrow">→</span></a>
-    <a class="menu-link" href="services.html"><span>Services</span><span class="arrow">→</span></a>
-    <a class="menu-link" href="about.html"><span>About</span><span class="arrow">→</span></a>
-    <a class="menu-link" href="pricing.html"><span>Pricing</span><span class="arrow">→</span></a>
-    <a class="menu-link" href="contact.html"><span>Contact</span><span class="arrow">→</span></a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="{{aria_mobile}}">
+    <a class="menu-link" href="index.html"><span>{{nav_home}}</span><span class="arrow">→</span></a>
+    <a class="menu-link" href="services.html"><span>{{nav_services}}</span><span class="arrow">→</span></a>
+    <a class="menu-link" href="about.html"><span>{{nav_about}}</span><span class="arrow">→</span></a>
+    <a class="menu-link" href="pricing.html"><span>{{nav_pricing}}</span><span class="arrow">→</span></a>
+    <a class="menu-link" href="contact.html"><span>{{nav_contact}}</span><span class="arrow">→</span></a>
+    <div class="menu-lang">
+      <span class="label">{{lang_label}}</span>
+      <span class="lang-switch">
+        <a class="lang-link" href="{{switch_en}}" hreflang="en" lang="en" aria-label="English"{{en_current}}>EN</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a class="lang-link" href="{{switch_es}}" hreflang="es" lang="es" aria-label="Español"{{es_current}}>ES</a>
+      </span>
+    </div>
   </nav>
 </header>

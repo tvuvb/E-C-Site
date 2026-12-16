@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#12291f"/>
+  <g transform="translate(32 32) scale(0.58) translate(-42 -45)" fill="none" stroke="#efe8d6" stroke-linejoin="round">
+    <polygon points="42,30 54,30 42,88 30,30" fill="#c9a55c" opacity="0.35" stroke="none"/>
+    <polygon points="42,2 54,30 30,30" fill="#c9a55c" stroke="none"/>
+    <g stroke-width="1.4">
+      <polyline points="14,45 30,30 42,2"/>
+      <polyline points="70,45 54,30 42,2"/>
+      <polyline points="30,30 54,30"/>
+      <polyline points="30,30 42,88 54,30"/>
+      <polyline points="14,45 42,88"/>
+    </g>
+    <polygon points="42,2 70,45 42,88 14,45" stroke-width="2.8" stroke-linejoin="miter"/>
+  </g>
+</svg>

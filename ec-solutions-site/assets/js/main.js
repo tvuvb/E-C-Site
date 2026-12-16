@@ -19,10 +19,12 @@ function initMobileMenu() {
   const header = document.querySelector('.site-header');
   const button = header && header.querySelector('.menu-toggle');
   if (!button) return;
+  const openLabel = button.dataset.labelOpen || 'Open menu';
+  const closeLabel = button.dataset.labelClose || 'Close menu';
   button.addEventListener('click', () => {
     const open = header.classList.toggle('is-open');
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    button.setAttribute('aria-label', open ? closeLabel : openLabel);
   });
 }
 
@@ -49,11 +51,24 @@ function initSignsChecker() {
   const root = document.querySelector('[data-signs]');
   if (!root) return;
 
-  const services = ['Consulting', 'Strategy', 'Process Automation'];
+  const cols = [...root.querySelectorAll('.result-col')];
+  const services = cols.map((col) => col.dataset.service);
   const advice = {
-    'Consulting': 'We’d start by mapping how work really flows to find the leaks.',
-    'Strategy': 'We’d start by agreeing priorities and a roadmap your team can follow.',
+    Consulting: 'We’d start by mapping how work really flows to find the leaks.',
+    Strategy: 'We’d start by agreeing priorities and a roadmap your team can follow.',
     'Process Automation': 'We’d start by automating the manual steps eating your team’s time.',
+  };
+  cols.forEach((col) => {
+    if (col.dataset.advice) advice[col.dataset.service] = col.dataset.advice;
+  });
+  const labels = Object.fromEntries(cols.map((col) => [col.dataset.service, col.dataset.label || col.dataset.service]));
+  const copy = {
+    emptyTitle: root.dataset.emptyTitle || 'Tick anything that sounds like your business.',
+    emptySub: root.dataset.emptySub || 'We’ll show you where we’d start.',
+    multiTitle: root.dataset.multiTitle || 'A full diagnostic',
+    multiSub: root.dataset.multiSub || 'Your challenges span more than one area — we’d start with a diagnostic, then plan and build.',
+    btnReady: root.dataset.btnReady || 'Talk to us about this →',
+    btnIdle: root.dataset.btnIdle || 'Or just get in touch →',
   };
   const signs = root.querySelectorAll('.sign');
   const result = root.querySelector('.result');
@@ -86,14 +101,14 @@ function initSignsChecker() {
     result.classList.toggle('has-answer', any);
     kicker.hidden = !any;
     if (!any) {
-      title.textContent = 'Tick anything that sounds like your business.';
-      sub.textContent = 'We’ll show you where we’d start.';
+      title.textContent = copy.emptyTitle;
+      sub.textContent = copy.emptySub;
     } else if (top.length === 1) {
-      title.textContent = top[0];
+      title.textContent = labels[top[0]];
       sub.textContent = advice[top[0]];
     } else {
-      title.textContent = 'A full diagnostic';
-      sub.textContent = 'Your challenges span more than one area — we’d start with a diagnostic, then plan and build.';
+      title.textContent = copy.multiTitle;
+      sub.textContent = copy.multiSub;
     }
 
     // Fade the answer up when the headline changes (not on every tick, not on load).
@@ -108,7 +123,7 @@ function initSignsChecker() {
     // Pre-tick the matching services on the contact form.
     const topics = any ? (top.length === 1 ? top : services) : [];
     button.href = topics.length ? 'contact.html?topics=' + encodeURIComponent(topics.join(',')) : 'contact.html';
-    button.textContent = any ? 'Talk to us about this →' : 'Or just get in touch →';
+    button.textContent = any ? copy.btnReady : copy.btnIdle;
   }
 
   signs.forEach((sign) => sign.addEventListener('click', () => {
@@ -161,7 +176,7 @@ function initContactForm() {
     const name = data.get('name').trim();
     const email = data.get('email').trim();
     if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-      error.textContent = 'Add your name and a valid email so we can confirm the time.';
+      error.textContent = form.dataset.error || 'Add your name and a valid email so we can confirm the time.';
       error.hidden = false;
       return;
     }

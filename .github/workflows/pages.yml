@@ -30,8 +30,13 @@ jobs:
       # Rebuild the pages from src/ so the live site always matches the sources.
       - run: node build.js
         working-directory: ec-solutions-site
-      # Publish only the finished pages and assets, not src/ or build.js.
-      - run: mkdir _site && cp ec-solutions-site/*.html _site/ && cp -r ec-solutions-site/assets _site/
+      # Publish the finished pages (including es/), assets, and the site-root
+      # files build.js writes or expects: robots.txt, sitemap.xml, favicons.
+      # Not src/ or build.js. Canonical URLs come from SITE_URL in build.js.
+      - run: |
+          mkdir _site
+          cp ec-solutions-site/*.html ec-solutions-site/robots.txt ec-solutions-site/sitemap.xml ec-solutions-site/favicon.svg ec-solutions-site/favicon.ico _site/
+          cp -r ec-solutions-site/assets ec-solutions-site/es _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
